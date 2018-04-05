@@ -54,3 +54,5 @@ $l(v_0),l(v_1)...l(v_k)$称为节点v的tag path，表示为$path(v)$。
 
 ![](https://github.com/conghuaicai/cs-skill-tree/raw/master/spider/web%20content%20extraction/images/2.png)
 
+## 参考 
+[1] Wu, G., Li, L., Hu, X., & Wu, X. (2013). Web news extraction via path ratios. Proceedings of the 22nd ACM International Conference on Conference on Information & Knowledge Management - CIKM ’13, 2059–2068. 
