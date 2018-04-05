@@ -36,4 +36,19 @@ Algorithm 1 Pseudocode of ComputeDensity(N)
 ## Content Extraction
 通过计算每个节点的TD或CTD，我们可以根据该值来判断是否抽取该节点下的文本当做正文，判断方式就是设置一个阈值，如果大于该阈值就抽取，小于该阈值就不抽取。论文作者用了一个非常巧妙的值当做阈值，即`<body>`的Text Density。
 ## DensitySum
-在实践中发现，有一些正文包含的Text Density值很低，如正文的日期，正文的引用等。通过DensitySum可以解决该问题，寻找DensitySum最大的content block当做正文可以解决这个问题，定义DensitySum为：$DensitySum_N=\sum_{i\in C}TextDensity_i$，$C$是N的孩子集合。
+在实践中发现，有一些正文包含的Text Density值很低，如正文的日期，正文的引用等。论文作者发现，一般来说，正文块都是属于DOM树中的某个祖先节点的，又因为正文节点的text density大于噪声节点，所以正文块对应的节点，如果把它所有孩子的text densities相加，将会得到最大的text densities值。从而可以通过DensitySum可以解决该问题，定义DensitySum为：$DensitySum_N=\sum_{i\in C}TextDensity_i$，$C$是N的孩子集合。
+在算法的具体实现中，如果网页只包含一个content block，我们只需要在`<body>`标签下寻找最大的DensitySum，然后将其标记为content即可。对于有多个content block的情况，我们需要对于text density大于阈值的所有节点，都用上述方法进行抽取。
+```c
+Algorithm 2 Pseudocode of ExtractContent(N)
+1: INPUT: N 
+2: if N.TextDensity >= threshold then 
+3:       T ←FindMaxDensitySumTag(N)
+4:       MarkContent(T) 
+5:       for all child node C in N do
+6:          ExtractContent(C)
+7:       end for
+8: end if
+```
+上面说过，论文作者将`<body>`标签的text density当做是阈值，但是在实践中，有一些content block的text density会低于该阈值，这会导致正文内容的丢失。为了解决这一问题，先把阈值设为0，然后找到最大的DensitySum的标签。紧接着，从`<body>`标签到该标签路径上，将最小的text density值设为阈值。
+## 参考
+\cite{Sun2011}
