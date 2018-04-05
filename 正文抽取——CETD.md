@@ -51,4 +51,4 @@ Algorithm 2 Pseudocode of ExtractContent(N)
 ```
 上面说过，论文作者将`<body>`标签的text density当做是阈值，但是在实践中，有一些content block的text density会低于该阈值，这会导致正文内容的丢失。为了解决这一问题，先把阈值设为0，然后找到最大的DensitySum的标签。紧接着，从`<body>`标签到该标签路径上，将最小的text density值设为阈值。
 ## 参考
-\cite{Sun2011}
+[1] Sun, F., Song, D., & Liao, L. (2011). DOM based content extraction via text density. Proceedings of the 34th International ACM SIGIR Conference on Research and Development in Information - SIGIR ’11, l, 245. 
